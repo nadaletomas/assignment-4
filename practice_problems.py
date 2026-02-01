@@ -13,9 +13,19 @@ Output: False
 """
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
+    seen = set()
 
+    for pid in product_ids:
+        if pid in seen:
+            return True
+        seen.add(pid)
+
+    return False
+
+# Justification:
+# I chose a set because it supports fast membership checking and prevents duplicates.
+# Lookup and insertion operations are O(1) on average, making this efficient even
+# for large collections of product IDs.
 
 """
 Problem 2: Order Manager
@@ -32,14 +42,20 @@ task_queue.remove_oldest_task() → "Email follow-up"
 
 class TaskQueue:
     def __init__(self):
-        # Your initialization here
-        pass
+        self.queue = deque()
 
     def add_task(self, task):
-        pass
+        self.queue.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if self.queue:
+            return self.queue.popleft()
+        return None
+
+# Justification:
+# I chose a queue because tasks must be processed in the order they were added (FIFO).
+# Enqueue and dequeue operations are O(1), making this structure reliable and scalable
+# for managing ordered tasks.
 
 
 """
@@ -57,10 +73,16 @@ tracker.get_unique_count() → 2
 
 class UniqueTracker:
     def __init__(self):
-        pass
+        self.unique_values = set()
 
     def add(self, value):
-        pass
+        self.unique_values.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.unique_values)
+
+# Justification:
+# I chose a set because it automatically enforces uniqueness and ignores duplicates.
+# Insert operations are O(1) on average, and counting unique values is efficient,
+# making this ideal for tracking distinct values in a data stream.
+
